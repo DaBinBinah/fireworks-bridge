@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0 — 2026-12-23
+
+首个版本 / First release
+
+- 三种登录：浏览器授权（PKCE）、粘贴授权码（SSH / 无桌面）、API Key
+- 实时模型目录，Chat Completions / Responses / Anthropic Messages 三种协议直连
+- 用量卡片：本期额度、5 小时窗口、Ultra-fast 加速、余额状态、登录到期提醒
+- 同时支持 Nexus 订阅与按量付费账号
+- `fireworks-bridge-doctor` 体检命令
+
+> 已验证：自动化测试、Magpie 真实宿主加载、Fireworks 线上接口对错误凭据的响应。尚未用真实账号验证登录成功后的对话与用量。
+> Verified: automated tests, loading in the real Magpie host, live rejection of bad credentials. Chat and usage after a successful sign-in have not been tested with a real account yet.
