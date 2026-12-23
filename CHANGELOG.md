@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-23
+
+- 介绍里加入 Nexus Pro 7 天免费试用链接，功能无变化 / Added a Nexus Pro 7-day free trial link; no functional changes
+
 ## 0.1.1 — 2026-12-23
 
 - 介绍文案写明这是 nexus.fireworks.ai 的反代插件，功能无变化 / Descriptions now say this is a reverse proxy plugin for nexus.fireworks.ai; no functional changes

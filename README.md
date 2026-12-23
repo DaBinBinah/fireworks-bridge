@@ -11,6 +11,8 @@
 
 **[nexus.fireworks.ai](https://nexus.fireworks.ai/) 反代插件**：把你的 Fireworks Nexus 账号变成标准接口接进 **Magpie**，在 Claude Code、Codex、DSH、OpenCode 等客户端里直接用 DeepSeek、GLM、Kimi、MiniMax 等模型。**Nexus 订阅**和**按量付费**账号都能用。
 
+🎁 免费试用 Nexus Pro 订阅 7 天链接：https://nexus.fireworks.ai/pass?code=ref_xcj44vu54g
+
 ### 怎么用（3 步）
 
 1. **安装**：在 Magpie 搜 `fireworks-bridge` 安装，或运行 `magpie plugin add fireworks-bridge`。
@@ -49,6 +51,8 @@ npx -p fireworks-bridge fireworks-bridge-doctor --chat   # 再真实发一条消
 ## English
 
 A **reverse proxy plugin for [nexus.fireworks.ai](https://nexus.fireworks.ai/)**: use your Fireworks Nexus account in **Magpie** through standard APIs, and run DeepSeek, GLM, Kimi, MiniMax and more from Claude Code, Codex, DSH, OpenCode and other clients. Works with **Nexus plans** and **pay-as-you-go** accounts.
+
+🎁 Try a Nexus Pro subscription free for 7 days: https://nexus.fireworks.ai/pass?code=ref_xcj44vu54g
 
 ### Quick Start (3 Steps)
 

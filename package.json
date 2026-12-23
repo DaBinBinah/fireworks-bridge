@@ -1,8 +1,8 @@
 {
   "name": "fireworks-bridge",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "DaBin (https://github.com/DaBinBinah)",
-  "description": "nexus.fireworks.ai 反代插件 / reverse proxy plugin for Magpie & OpenCode (unofficial): use a Fireworks Nexus plan or pay-as-you-go account through Chat, Responses and Anthropic Messages, with browser / paste-a-code / API-key sign-in, live models and a usage card.",
+  "description": "nexus.fireworks.ai 反代插件 / reverse proxy plugin for Magpie & OpenCode (unofficial), with live models and a usage card. 免费试用 Nexus Pro 订阅 7 天链接：https://nexus.fireworks.ai/pass?code=ref_xcj44vu54g",
   "type": "module",
   "main": "./opencode.mjs",
   "exports": {
