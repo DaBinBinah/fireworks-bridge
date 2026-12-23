@@ -1,6 +1,6 @@
 {
   "name": "fireworks-bridge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "DaBin (https://github.com/DaBinBinah)",
   "description": "nexus.fireworks.ai 反代插件 / reverse proxy plugin for Magpie & OpenCode (unofficial), with live models and a usage card. 免费试用 Nexus Pro 订阅 7 天链接：https://nexus.fireworks.ai/pass?code=ref_xcj44vu54g",
   "type": "module",

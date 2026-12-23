@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-23
+
+- 试用链接注明邀请链接与收费条件，功能无变化 / Trial link now states it is a referral and its billing terms; no functional changes
+
 ## 0.1.2 — 2026-12-23
 
 - 介绍里加入 Nexus Pro 7 天免费试用链接，功能无变化 / Added a Nexus Pro 7-day free trial link; no functional changes
