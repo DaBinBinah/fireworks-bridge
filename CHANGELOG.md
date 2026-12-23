@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-23
+
+- 介绍文案写明这是 nexus.fireworks.ai 的反代插件，功能无变化 / Descriptions now say this is a reverse proxy plugin for nexus.fireworks.ai; no functional changes
+
 ## 0.1.0 — 2026-12-23
 
 首个版本 / First release
