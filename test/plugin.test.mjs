@@ -299,3 +299,34 @@ test("体检：未登录要报出来，正常则通过", async () => {
   assert.equal((await run([])).ok, false)
   assert.equal((await run([{ provider: PROVIDER_ID, windows: [{ name: "本期额度", used: 3 }] }])).ok, true)
 })
+
+test("地区拦截的 403 网页不当成 Key 失效，也不当成没有套餐", async () => {
+  const wall = () => new Response("<!doctype html><title>403</title>403 Forbidden", { status: 403, headers: { "content-type": "text/html; charset=UTF-8" } })
+  const hooks = await plugin()
+  const card = () => hooks.auth.usage(async () => ({ type: "api", key: "fw_wall", metadata: { plan: "Pro" } }))
+  resetCaches()
+  mock({ "/verifyApiKey": wall })
+  assert.match((await apiKeySignIn({ apiKey: "fw_wall" })).error, /地区/)
+  const blocked = await card()
+  assert.equal(blocked.signIn, "kept")
+  assert.match(blocked.error, /地区/)
+  const models = await hooks.provider.models({ models: { auto: {} } }, { auth: { type: "api", key: "fw_wall" } })
+  assert.deepEqual(Object.keys(models), ["auto"])
+
+  resetCaches()
+  mock({ "/nexusPlans": wall, "/nexusPlanUsage": wall })
+  const partial = await card()
+  assert.equal(partial.plan, "Pro")
+  assert.match(partial.error, /地区/)
+
+  mock({ "/inference/v1/": wall })
+  const opts = await hooks.auth.loader(async () => ({ type: "api", key: "fw_wall" }))
+  const reply = await opts.fetch(`${opts.baseURL}/chat/completions`, { method: "POST" })
+  assert.equal(reply.status, 403)
+  assert.match((await reply.json()).error.message, /地区/)
+
+  const lines = []
+  const { ok } = await runDoctor({ log: (line) => lines.push(line), fetchImpl: async (url) => (String(url).endsWith("/verifyApiKey") ? wall() : json({ data: [] })) })
+  assert.equal(ok, false)
+  assert.match(lines.join("\n"), /❌ api\.fireworks\.ai 拒绝了当前网络/)
+})

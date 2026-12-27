@@ -4,7 +4,7 @@
 import { realpathSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { API, PLUGIN_VERSION, PROVIDER_ID } from "../src/manifest.mjs"
-import { redact } from "../src/http.mjs"
+import { BLOCKED, blockedByRegion, redact } from "../src/http.mjs"
 
 const DEFAULT_GATEWAY = "http://127.0.0.1:3425"
 
@@ -16,17 +16,18 @@ export async function runDoctor({ gateway = DEFAULT_GATEWAY, chat = false, fetch
   }
   const get = async (url, init = {}, ms = 15_000) => {
     const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(ms) })
-    return { status: res.status, ok: res.ok, body: await res.json().catch(() => null) }
+    return { status: res.status, ok: res.ok, blocked: blockedByRegion(res), body: await res.json().catch(() => null) }
   }
   log(`fireworks-bridge ${PLUGIN_VERSION} 体检\n`)
 
   try {
     // 不带 key 访问，正常应当返回 401，说明服务可达。
-    const { status } = await get(`${API}/verifyApiKey`)
-    if (status < 500) report("ok", "能连上 api.fireworks.ai")
+    const { status, blocked } = await get(`${API}/verifyApiKey`)
+    if (blocked) report("fail", "api.fireworks.ai 拒绝了当前网络", BLOCKED)
+    else if (status < 500) report("ok", "能连上 api.fireworks.ai")
     else report("fail", `api.fireworks.ai 返回 HTTP ${status}`, "可能在维护，请稍后再试")
   } catch (e) {
-    report("fail", "连不上 api.fireworks.ai", `检查网络 / 代理（${redact(e?.message)}）`)
+    report("fail", "连不上 api.fireworks.ai", `检查网络 / 代理（${redact(e?.cause?.code || e?.message)}）`)
   }
 
   let ready = false

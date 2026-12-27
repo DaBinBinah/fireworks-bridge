@@ -4,6 +4,7 @@ import {
 } from "./manifest.mjs"
 import { apiKeySignIn, browserSignIn, checkKey, pasteCodeSignIn } from "./auth.mjs"
 import { readUsage } from "./account.mjs"
+import { BLOCKED, blockedByRegion } from "./http.mjs"
 import { configModel, DEFAULT_MODELS, liveModels, runtimeModel } from "./catalog.mjs"
 
 const FELL_BACK = Symbol.for("magpie.fellBack")
@@ -69,7 +70,9 @@ export async function FireworksBridgePlugin({ magpie } = {}, pluginOptions = {})
             const headers = new Headers(init.headers ?? (input instanceof Request ? input.headers : undefined))
             headers.set("Authorization", `Bearer ${current.key}`)
             headers.set("x-api-key", current.key)
-            return globalThis.fetch(input, { ...init, headers })
+            const res = await globalThis.fetch(input, { ...init, headers })
+            // 地区拦截返回的是网页，换成看得懂的说明。
+            return blockedByRegion(res) ? jsonError(403, BLOCKED) : res
           },
         }
       },

@@ -10,6 +10,17 @@ export function httpError(message, status) {
   return Object.assign(new Error(message), { status })
 }
 
+// Fireworks 会在网关处拦下部分地区的网络：返回 403 网页，而不是接口的 JSON。这与 Key 是否有效无关。
+export const BLOCKED = "Fireworks 拒绝了当前网络的访问（HTTP 403），可能是所在地区不受支持。这与登录和 Key 无关，不用重新登录。"
+
+export function blockedByRegion(res) {
+  return res.status === 403 && /^text\/html\b/i.test(res.headers.get("content-type") ?? "")
+}
+
+export function blockedError() {
+  return Object.assign(httpError(BLOCKED, 403), { blocked: true })
+}
+
 export function fingerprint(key) {
   return createHash("sha256").update(String(key)).digest("hex")
 }
@@ -59,6 +70,7 @@ export async function getJson(url, key, { signal, timeoutMs = REQUEST_TIMEOUT } 
   }
   const body = await readBody(res)
   if (res.ok) return body
+  if (blockedByRegion(res)) throw blockedError()
   // 只有 401 代表 key 失效；403 是「这次请求不允许」（没套餐、无权限），不能当成退出登录。
   if (res.status === 401) throw expired()
   const detail = errorText(body)

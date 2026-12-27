@@ -1,6 +1,6 @@
 // 账号、套餐与用量。接口与判定规则来自 Fireworks 官方 CLI（fw-ai/fireconnect）。
 import { API } from "./manifest.mjs"
-import { deadline, expired, fingerprint, getJson, httpError, networkError } from "./http.mjs"
+import { blockedByRegion, blockedError, deadline, expired, fingerprint, getJson, httpError, networkError } from "./http.mjs"
 
 const IDENTITY_TTL = 10 * 60_000
 const EXPIRY_NOTICE = 48 * 3600_000
@@ -44,6 +44,7 @@ export async function identityOf(key, { metadata = {}, signal } = {}) {
   } catch (e) {
     throw networkError(e)
   }
+  if (blockedByRegion(res)) throw blockedError()
   if (res.status === 401 || res.status === 403) throw expired("Fireworks 不接受这个 API Key，请检查或重新登录。")
   if (!res.ok) throw httpError(`校验 API Key 失败（HTTP ${res.status}）`, res.status)
 
@@ -94,7 +95,7 @@ export async function plansOf(key, accountId, { signal } = {}) {
     plans = Array.isArray(body?.nexusPlans) ? body.nexusPlans : []
   } catch (e) {
     // 403/404 是明确答复「这个账号没有 Nexus 套餐」，与官方 CLI 一致按无套餐处理。
-    if (e?.status !== 403 && e?.status !== 404) throw e
+    if (e?.blocked || (e?.status !== 403 && e?.status !== 404)) throw e
     plans = []
   }
   planCache.set(fp, plans)

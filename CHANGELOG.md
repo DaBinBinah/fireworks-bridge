@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-27
+
+- 所在地区被 Fireworks 拦截时，会说明是网络原因，不再误报「Key 失效，请重新登录」；体检命令也能查出来 / Region blocks are now reported as such instead of as an invalid key; the doctor command detects them too
+- 说明里加入国内网络的安装方法 / README now covers installing from mainland China
+- 开发用的 `npm run check` 可以在 Windows 上运行 / `npm run check` now works on Windows
+
 ## 0.1.3 — 2026-12-23
 
 - 试用链接注明邀请链接与收费条件，功能无变化 / Trial link now states it is a referral and its billing terms; no functional changes
